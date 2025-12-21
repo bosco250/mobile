@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Illness Management Toolbar Style -->
+    <style name="IllnessToolbarStyle">
+        <item name="android:background">@color/primaryColor</item>
+        <item name="android:minHeight">@dimen/toolbar_height</item>
+        <item name="android:titleTextColor">@color/white</item>
+    </style>
+
+    <!-- Card Style -->
+    <style name="IllnessCardStyle">
+        <item name="android:layout_margin">@dimen/card_margin</item>
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="cardBackgroundColor">@color/cardBackground</item>
+    </style>
+
+    <!-- Form Label Style -->
+    <style name="FormLabelStyle">
+        <item name="android:textSize">@dimen/text_size_small</item>
+        <item name="android:textColor">@color/textColorSecondary</item>
+        <item name="android:paddingBottom">@dimen/padding_tiny</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Form Input Style -->
+    <style name="FormInputStyle">
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:textColor">@color/textColorPrimary</item>
+        <item name="android:textColorHint">@color/textColorHint</item>
+        <item name="android:padding">@dimen/padding_small</item>
+        <item name="android:background">@drawable/form_input_background</item>
+        <item name="android:minHeight">@dimen/form_input_height</item>
+    </style>
+
+    <!-- Primary Button Style -->
+    <style name="PrimaryButtonStyle">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:paddingStart">@dimen/padding_large</item>
+        <item name="android:paddingEnd">@dimen/padding_large</item>
+    </style>
+
+    <!-- Secondary Button Style -->
+    <style name="SecondaryButtonStyle">
+        <item name="android:textColor">@color/primaryColor</item>
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:paddingStart">@dimen/padding_large</item>
+        <item name="android:paddingEnd">@dimen/padding_large</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <!-- Title Text Style -->
+    <style name="TitleTextStyle">
+        <item name="android:textSize">@dimen/text_size_large</item>
+        <item name="android:textColor">@color/textColorPrimary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Subtitle Text Style -->
+    <style name="SubtitleTextStyle">
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:textColor">@color/textColorSecondary</item>
+    </style>
+
+    <!-- Body Text Style -->
+    <style name="BodyTextStyle">
+        <item name="android:textSize">@dimen/text_size_small</item>
+        <item name="android:textColor">@color/textColorSecondary</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <!-- Scholarship Badge Style -->
+    <style name="ScholarshipBadgeStyle">
+        <item name="android:textSize">@dimen/text_size_tiny</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:background">@drawable/scholarship_badge_background</item>
+        <item name="android:paddingStart">@dimen/badge_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/badge_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/badge_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/badge_padding_vertical</item>
+    </style>
+
+    <!-- Empty State Style -->
+    <style name="EmptyStateStyle">
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:textColor">@color/textColorHint</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/padding_xlarge</item>
+    </style>
+</resources>

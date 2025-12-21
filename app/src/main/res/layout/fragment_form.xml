@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fragment Form Layout - Add/Edit Illness Form
+    
+    ScrollView containing form with:
+    - ImageView + button for image selection
+    - EditText for name and severity
+    - Button for diagnosis date (triggers DatePickerDialog)
+    - Spinner for category selection
+    - CheckBox for chronic status
+    - Symptom input section
+    - Save and Cancel buttons
+    
+    All values reference resources (no hardcoded values).
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_medium">
+
+        <!-- Form Title -->
+        <TextView
+            android:id="@+id/tvFormTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/add_illness"
+            style="@style/TitleTextStyle"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Image Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/padding_medium">
+
+            <!-- Image with placeholder -->
+            <FrameLayout
+                android:layout_width="@dimen/image_size_large"
+                android:layout_height="@dimen/image_size_large">
+
+                <ImageView
+                    android:id="@+id/ivIllnessImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:background="@drawable/circle_image_placeholder"
+                    android:src="@drawable/ic_person"
+                    android:padding="@dimen/padding_large"
+                    android:contentDescription="@string/content_desc_illness_image"
+                    android:clipToOutline="true" />
+
+                <!-- Camera icon overlay -->
+                <ImageView
+                    android:layout_width="@dimen/image_size_small"
+                    android:layout_height="@dimen/image_size_small"
+                    android:layout_gravity="bottom|end"
+                    android:src="@drawable/ic_add_photo"
+                    android:background="@color/primaryColor"
+                    android:padding="@dimen/padding_small"
+                    android:contentDescription="@string/hint_select_photo" />
+            </FrameLayout>
+
+            <Button
+                android:id="@+id/btnPickImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_pick_image"
+                android:layout_marginTop="@dimen/padding_small"
+                android:backgroundTint="@color/primaryColorLight"
+                android:textColor="@color/primaryColorDark"
+                android:textSize="@dimen/text_size_small" />
+        </LinearLayout>
+
+        <!-- Name Input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_name"
+            style="@style/FormLabelStyle" />
+
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_name"
+            android:inputType="text"
+            android:maxLines="1"
+            android:imeOptions="actionNext"
+            style="@style/FormInputStyle"
+            android:layout_marginBottom="@dimen/form_spacing"
+            android:autofillHints="name" />
+
+        <!-- Severity Input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_severity"
+            style="@style/FormLabelStyle" />
+
+        <EditText
+            android:id="@+id/etSeverity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_severity"
+            android:inputType="number"
+            android:maxLength="2"
+            android:imeOptions="actionNext"
+            style="@style/FormInputStyle"
+            android:layout_marginBottom="@dimen/form_spacing"
+            android:autofillHints="" />
+
+        <!-- Diagnosis Date -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_diagnosis_date"
+            style="@style/FormLabelStyle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="@dimen/form_spacing">
+
+            <TextView
+                android:id="@+id/tvDiagnosisDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/hint_diagnosis_date"
+                style="@style/FormInputStyle"
+                android:gravity="center_vertical" />
+
+            <Button
+                android:id="@+id/btnPickDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_pick_date"
+                android:layout_marginStart="@dimen/padding_small"
+                android:backgroundTint="@color/primaryColor"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_small" />
+        </LinearLayout>
+
+        <!-- Category Spinner -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_category"
+            style="@style/FormLabelStyle" />
+
+        <Spinner
+            android:id="@+id/spinnerCategory"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/form_input_height"
+            android:background="@drawable/form_input_background"
+            android:padding="@dimen/padding_small"
+            android:spinnerMode="dropdown"
+            android:layout_marginBottom="@dimen/form_spacing" />
+
+        <!-- Chronic Checkbox -->
+        <CheckBox
+            android:id="@+id/cbChronic"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_chronic"
+            android:textSize="@dimen/text_size_medium"
+            android:textColor="@color/textColorPrimary"
+            android:buttonTint="@color/primaryColor"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/dividerColor"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Symptom Section Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_symptoms"
+            style="@style/TitleTextStyle"
+            android:layout_marginBottom="@dimen/padding_small" />
+
+        <!-- Symptom Input Container -->
+        <LinearLayout
+            android:id="@+id/symptomContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="@dimen/padding_small">
+
+            <!-- First Symptom Input (default) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/surfaceColor"
+                android:padding="@dimen/padding_small"
+                android:layout_marginBottom="@dimen/padding_small">
+
+                <EditText
+                    android:id="@+id/etSymptomName1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_symptom_name"
+                    android:inputType="text"
+                    android:background="@drawable/form_input_background"
+                    android:padding="@dimen/padding_small"
+                    android:textSize="@dimen/text_size_medium"
+                    android:layout_marginBottom="@dimen/padding_small"
+                    android:autofillHints="" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etIntensity1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/hint_intensity"
+                        android:inputType="text"
+                        android:background="@drawable/form_input_background"
+                        android:padding="@dimen/padding_small"
+                        android:textSize="@dimen/text_size_medium"
+                        android:layout_marginEnd="@dimen/padding_small"
+                        android:autofillHints="" />
+
+                    <EditText
+                        android:id="@+id/etDuration1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/hint_duration"
+                        android:inputType="number"
+                        android:maxLength="4"
+                        android:background="@drawable/form_input_background"
+                        android:padding="@dimen/padding_small"
+                        android:textSize="@dimen/text_size_medium"
+                        android:autofillHints="" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Add Symptom Button -->
+        <Button
+            android:id="@+id/btnAddSymptom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_add_symptom"
+            android:backgroundTint="@color/successColor"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_small"
+            android:layout_marginBottom="@dimen/padding_large" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/dividerColor"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="@dimen/padding_small">
+
+            <Button
+                android:id="@+id/btnCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_cancel"
+                style="@style/SecondaryButtonStyle"
+                android:layout_marginEnd="@dimen/padding_small" />
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_save"
+                android:background="@drawable/primary_button_background"
+                style="@style/PrimaryButtonStyle" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

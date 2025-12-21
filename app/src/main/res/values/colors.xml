@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="booking_blue">#003580</color>
+    <color name="booking_light_blue">#0071C2</color>
+    <color name="light_gray">#F5F5F5</color>
+    <color name="blue_400">#42A5F5</color>
+    <color name="tab_active_bg">#0071C2</color>
+    <color name="tab_inactive_bg">#FFFFFF</color>
+    <color name="gray_300">#E0E0E0</color>
+
+    <!-- Illness Management Colors -->
+    <color name="primaryColor">#3F51B5</color>
+    <color name="primaryColorDark">#303F9F</color>
+    <color name="primaryColorLight">#C5CAE9</color>
+    <color name="accentColor">#FF5722</color>
+    <color name="accentColorLight">#FFCCBC</color>
+    <color name="textColorPrimary">#000000</color>
+    <color name="textColorSecondary">#424242</color>
+    <color name="textColorHint">#757575</color>
+    <color name="cardBackground">#FFFFFF</color>
+    <color name="surfaceColor">#EEEEEE</color>
+    <color name="dividerColor">#BDBDBD</color>
+    <color name="successColor">#4CAF50</color>
+    <color name="warningColor">#FFC107</color>
+    <color name="errorColor">#F44336</color>
+    <color name="scholarshipBadge">#8BC34A</color>
+    <color name="fabRipple">#80FF5722</color>
+</resources>

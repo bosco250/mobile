@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment layout for network form (Volley POST request) -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_medium">
+
+        <!-- Form Title -->
+        <TextView
+            android:id="@+id/tvNetworkFormTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Illness (Network)"
+            style="@style/TitleTextStyle"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="This form sends data to the web server via Volley POST request"
+            android:textSize="@dimen/text_size_small"
+            android:textColor="@color/textColorSecondary"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Name Input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Illness Name *"
+            style="@style/FormLabelStyle" />
+
+        <EditText
+            android:id="@+id/etNetworkName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter illness name"
+            android:inputType="text"
+            android:maxLines="1"
+            style="@style/FormInputStyle"
+            android:layout_marginBottom="@dimen/form_spacing" />
+
+        <!-- Severity Input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Severity (1-10)"
+            style="@style/FormLabelStyle" />
+
+        <EditText
+            android:id="@+id/etNetworkSeverity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="5"
+            android:inputType="number"
+            android:maxLength="2"
+            style="@style/FormInputStyle"
+            android:layout_marginBottom="@dimen/form_spacing" />
+
+        <!-- Diagnosis Date Input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Diagnosis Date (YYYY-MM-DD)"
+            style="@style/FormLabelStyle" />
+
+        <EditText
+            android:id="@+id/etNetworkDiagnosisDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="2024-01-01"
+            android:inputType="date"
+            style="@style/FormInputStyle"
+            android:layout_marginBottom="@dimen/form_spacing" />
+
+        <!-- Category Spinner -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Category"
+            style="@style/FormLabelStyle" />
+
+        <Spinner
+            android:id="@+id/spinnerNetworkCategory"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/form_input_height"
+            android:background="@drawable/form_input_background"
+            android:padding="@dimen/padding_small"
+            android:spinnerMode="dropdown"
+            android:layout_marginBottom="@dimen/form_spacing" />
+
+        <!-- Chronic Checkbox -->
+        <CheckBox
+            android:id="@+id/cbNetworkChronic"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chronic Condition"
+            android:textSize="@dimen/text_size_medium"
+            android:textColor="@color/textColorPrimary"
+            android:buttonTint="@color/primaryColor"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/dividerColor"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Symptom Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Symptom (Optional)"
+            style="@style/TitleTextStyle"
+            android:layout_marginBottom="@dimen/padding_small" />
+
+        <EditText
+            android:id="@+id/etNetworkSymptomName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Symptom name"
+            android:inputType="text"
+            style="@style/FormInputStyle"
+            android:layout_marginBottom="@dimen/padding_small" />
+
+        <EditText
+            android:id="@+id/etNetworkSymptomIntensity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Intensity (Mild/Moderate/Severe)"
+            android:inputType="text"
+            style="@style/FormInputStyle"
+            android:layout_marginBottom="@dimen/padding_large" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/dividerColor"
+            android:layout_marginBottom="@dimen/padding_medium" />
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end">
+
+            <Button
+                android:id="@+id/btnNetworkCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                style="@style/SecondaryButtonStyle"
+                android:layout_marginEnd="@dimen/padding_small" />
+
+            <Button
+                android:id="@+id/btnNetworkSave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Send to Server"
+                android:background="@drawable/primary_button_background"
+                style="@style/PrimaryButtonStyle" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

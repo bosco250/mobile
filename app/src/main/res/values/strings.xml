@@ -1,0 +1,106 @@
+<resources>
+    <string name="app_name">myApp</string>
+    <string name="app_title">Booking.com</string>
+    <string name="home">Home</string>
+    <string name="hotels_in_new_york">277 hotels in New York</string>
+    <string name="prices_for_guests">Prices for 2 guests (10 May - 11 May)</string>
+    <string name="list">List</string>
+    <string name="map">Map</string>
+    <string name="filter_by_hotel_name">Filter by hotel name</string>
+    <string name="sort">Sort:</string>
+    <string name="filter">Filter</string>
+    <string name="view_list">View List</string>
+    <string name="listview_activity_title">Hotel List</string>
+
+    <!-- Illness Management Strings -->
+    <string name="activity3_title">Illness Management</string>
+    <string name="btn_open_activity3">Illness Management</string>
+    <string name="add_illness">Add Illness</string>
+    <string name="edit_illness">Edit Illness</string>
+    <string name="illness_details">Illness Details</string>
+    <string name="no_illnesses">No illnesses found. Tap + to add an illness.</string>
+
+    <!-- Form Labels -->
+    <string name="label_name">Name</string>
+    <string name="label_severity">Severity</string>
+    <string name="label_diagnosis_date">Diagnosis Date</string>
+    <string name="label_photo">Image</string>
+    <string name="label_category">Category</string>
+    <string name="label_chronic">Is Chronic</string>
+    <string name="label_symptoms">Symptoms</string>
+    <string name="label_symptom_name">Symptom Name</string>
+    <string name="label_intensity">Intensity</string>
+    <string name="label_duration">Duration (days)</string>
+
+    <!-- Form Hints -->
+    <string name="hint_name">Enter illness name</string>
+    <string name="hint_severity">Enter severity (1-10)</string>
+    <string name="hint_diagnosis_date">Select diagnosis date</string>
+    <string name="hint_select_photo">Tap to select image</string>
+    <string name="hint_select_category">Select category</string>
+    <string name="hint_symptom_name">Enter symptom name</string>
+    <string name="hint_intensity">Enter intensity (Mild/Moderate/Severe)</string>
+    <string name="hint_duration">Duration in days</string>
+
+    <!-- Buttons -->
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_add_symptom">Add Symptom</string>
+    <string name="btn_pick_image">Choose Image</string>
+    <string name="btn_pick_date">Pick Date</string>
+
+    <!-- Category Options (Spinner) -->
+    <string name="category_infectious">Infectious Disease</string>
+    <string name="category_chronic">Chronic Condition</string>
+    <string name="category_autoimmune">Autoimmune</string>
+    <string name="category_genetic">Genetic Disorder</string>
+    <string name="category_mental">Mental Health</string>
+    <string name="category_other">Other</string>
+    <string name="category_select">Select a category</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_delete_title">Delete Illness</string>
+    <string name="dialog_delete_message">Are you sure you want to delete this illness? This action cannot be undone.</string>
+    <string name="dialog_yes">Yes</string>
+    <string name="dialog_no">No</string>
+
+    <!-- Toast Messages -->
+    <string name="toast_illness_saved">Illness saved successfully</string>
+    <string name="toast_illness_updated">Illness updated successfully</string>
+    <string name="toast_illness_deleted">Illness deleted</string>
+    <string name="toast_fill_required">Please fill in all required fields</string>
+    <string name="toast_invalid_severity">Please enter a valid severity (1-10)</string>
+
+    <!-- Chronic Status -->
+    <string name="chronic_yes">Chronic</string>
+    <string name="chronic_no">Not Chronic</string>
+
+    <!-- Misc -->
+    <string name="severity_level">severity</string>
+    <string name="yrs">yrs</string>
+    <string name="content_desc_illness_image">Illness image</string>
+    <string name="content_desc_fab_add">Add new illness</string>
+
+    <!-- Stats Header -->
+    <string name="stat_total_illnesses">Total Illnesses</string>
+    <string name="stat_chronic">Chronic Cases</string>
+    <string name="stat_symptoms">Total Symptoms</string>
+
+    <!-- Empty State -->
+    <string name="empty_title">No Illnesses Yet</string>
+    <string name="empty_subtitle">Start building your illness database by adding your first illness record</string>
+    <string name="btn_add_first_illness">Add First Illness</string>
+
+    <!-- Symptoms -->
+    <string name="symptom_count">%d symptom(s)</string>
+    <string name="symptoms_count">symptoms</string>
+
+    <!-- Sample Data -->
+    <string name="sample_symptom_fever">Fever</string>
+    <string name="sample_symptom_headache">Headache</string>
+    <string name="sample_symptom_fatigue">Fatigue</string>
+    <string name="sample_symptom_cough">Cough</string>
+    <string name="sample_symptom_pain">Body Pain</string>
+</resources>
