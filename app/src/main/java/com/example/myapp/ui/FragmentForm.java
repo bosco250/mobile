@@ -26,6 +26,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.bumptech.glide.Glide;
 import com.example.myapp.R;
 import com.example.myapp.models.Symptom;
 import com.example.myapp.models.Illness;
@@ -150,7 +151,12 @@ public class FragmentForm extends Fragment {
                             }
                             
                             selectedImageUri = imageUri.toString();
-                            ivIllnessImage.setImageURI(imageUri);
+                            Glide.with(requireContext())
+                                .load(imageUri)
+                                .placeholder(R.drawable.ic_add_photo)
+                                .error(R.drawable.ic_add_photo)
+                                .centerCrop()
+                                .into(ivIllnessImage);
                             ivIllnessImage.setPadding(0, 0, 0, 0);
                         }
                     }
@@ -410,14 +416,15 @@ public class FragmentForm extends Fragment {
             tvDiagnosisDate.setText(illness.getDiagnosisDate());
         }
 
-        // Set image
+        // Set image using Glide for reliable loading
         if (illness.getImageUri() != null && !illness.getImageUri().isEmpty()) {
-            try {
-                ivIllnessImage.setImageURI(Uri.parse(illness.getImageUri()));
-                ivIllnessImage.setPadding(0, 0, 0, 0);
-            } catch (Exception e) {
-                // Keep default icon
-            }
+            Glide.with(requireContext())
+                .load(Uri.parse(illness.getImageUri()))
+                .placeholder(R.drawable.ic_add_photo)
+                .error(R.drawable.ic_add_photo)
+                .centerCrop()
+                .into(ivIllnessImage);
+            ivIllnessImage.setPadding(0, 0, 0, 0);
         }
 
         // Set category spinner selection

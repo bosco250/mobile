@@ -245,17 +245,19 @@ public class ApiHelper {
      */
     public static void deleteIllness(Context context, long id, OnOperationCompleteListener listener) {
         String url = BASE_URL + "/api/illnesses/" + id;
+        Log.d(TAG, "DELETE illness with ID: " + id + " URL: " + url);
         
         JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.DELETE,
                 url,
                 null,
                 response -> {
+                    Log.d(TAG, "DELETE success for ID: " + id);
                     listener.onSuccess(id);
                 },
                 error -> {
                     String errorMsg = error.getMessage() != null ? error.getMessage() : "Network error";
-                    Log.e(TAG, "Error deleting illness: " + errorMsg);
+                    Log.e(TAG, "Error deleting illness ID " + id + ": " + errorMsg);
                     listener.onError(errorMsg);
                 }
         );

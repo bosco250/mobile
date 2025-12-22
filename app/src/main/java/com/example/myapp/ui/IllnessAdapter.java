@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.myapp.R;
 import com.example.myapp.models.Illness;
 
@@ -199,17 +200,15 @@ public class IllnessAdapter extends RecyclerView.Adapter<IllnessAdapter.IllnessV
                 ivChronicStar.setVisibility(View.GONE);
             }
 
-            // Set illness image
+            // Set illness image using Glide for reliable loading
             if (illness.getImageUri() != null && !illness.getImageUri().isEmpty()) {
-                try {
-                    Uri imageUri = Uri.parse(illness.getImageUri());
-                    ivIllnessImage.setImageURI(imageUri);
-                    ivIllnessImage.setPadding(0, 0, 0, 0);
-                    ivIllnessImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                } catch (Exception e) {
-                    // If image loading fails, use default icon
-                    setDefaultImage();
-                }
+                Glide.with(itemView.getContext())
+                    .load(Uri.parse(illness.getImageUri()))
+                    .placeholder(R.drawable.ic_person)
+                    .error(R.drawable.ic_person)
+                    .centerCrop()
+                    .into(ivIllnessImage);
+                ivIllnessImage.setPadding(0, 0, 0, 0);
             } else {
                 // Use default person icon
                 setDefaultImage();

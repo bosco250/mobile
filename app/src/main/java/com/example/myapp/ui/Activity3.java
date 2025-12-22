@@ -451,16 +451,15 @@ public class Activity3 extends AppCompatActivity
     }
 
     /**
-     * Delete an illness from WEB SERVER and update UI
+     * Delete an illness from WEB SERVER and refresh list
      */
     private void deleteIllness(Illness illness, int position) {
         ApiHelper.deleteIllness(this, illness.getId(), new ApiHelper.OnOperationCompleteListener() {
             @Override
             public void onSuccess(long id) {
-                illnessAdapter.removeIllness(position);
-                illnessList.remove(position);
-                updateUI();
                 Toast.makeText(Activity3.this, R.string.toast_illness_deleted, Toast.LENGTH_SHORT).show();
+                // Reload from server to ensure proper sync (fixes position mismatch issues)
+                loadIllnessesFromServer();
             }
 
             @Override

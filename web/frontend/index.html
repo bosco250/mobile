@@ -3,679 +3,690 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Illness Management - Web App</title>
+    <title>Illness Management - Enhanced</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a6fd6;
+            --secondary: #764ba2;
+            --bg: #f0f2f5;
+            --card-bg: #fff;
+            --text: #333;
+            --text-secondary: #666;
+            --border: #e0e0e0;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #ff4757;
+            --sidebar-width: 260px;
         }
-        
+        .dark-mode {
+            --bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text: #eee;
+            --text-secondary: #aaa;
+            --border: #333;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        header {
-            background: white;
-            padding: 20px 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            margin-bottom: 20px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        header h1 {
-            color: #333;
-            font-size: 1.8rem;
-        }
-        
-        header h1 span {
-            color: #667eea;
-        }
-        
-        .stats {
-            display: flex;
-            gap: 20px;
-        }
-        
-        .stat-box {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        
-        .stat-box .number {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-        
-        .stat-box .label {
-            font-size: 0.8rem;
-            opacity: 0.9;
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn-danger {
-            background: #ff4757;
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background: #ff3344;
-        }
-        
-        .btn-secondary {
-            background: #ddd;
-            color: #333;
-        }
-        
-        .illness-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 20px;
-        }
-        
-        .illness-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-        
-        .illness-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        /* Image section in card */
-        .illness-image {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            display: block;
-        }
-        
-        .illness-image-placeholder {
-            width: 100%;
-            height: 150px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-        }
-        
-        .illness-content {
-            padding: 20px;
-        }
-        
-        .illness-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 15px;
-        }
-        
-        .illness-name {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #333;
-        }
-        
-        .illness-category {
-            background: #667eea;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-        }
-        
-        .illness-details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        
-        .detail-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .detail-item .icon {
-            font-size: 1.1rem;
-        }
-        
-        .severity-bar {
-            height: 8px;
-            background: #eee;
-            border-radius: 4px;
-            overflow: hidden;
-            margin: 10px 0;
-        }
-        
-        .severity-fill {
-            height: 100%;
-            border-radius: 4px;
-            transition: width 0.3s ease;
-        }
-        
-        .chronic-badge {
-            display: inline-block;
-            background: #ff9f43;
-            color: white;
-            padding: 3px 10px;
-            border-radius: 15px;
-            font-size: 0.75rem;
-            margin-left: 10px;
-        }
-        
-        .card-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #eee;
-        }
-        
-        .card-actions button {
-            flex: 1;
-            padding: 8px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        
-        .btn-edit {
-            background: #667eea;
-            color: white;
-        }
-        
-        .btn-delete {
-            background: #ff4757;
-            color: white;
-        }
-        
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        
-        .modal.active {
-            display: flex;
-        }
-        
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            width: 90%;
-            max-width: 500px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .modal-header h2 {
-            color: #333;
-        }
-        
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #999;
-        }
-        
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            color: #333;
-        }
-        
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #eee;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        
-        /* Image upload section */
-        .image-upload-section {
-            margin-bottom: 15px;
-        }
-        
-        .image-preview-container {
-            width: 100%;
-            height: 150px;
-            border: 2px dashed #ddd;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            margin-bottom: 10px;
-            cursor: pointer;
             transition: all 0.3s;
-            background: #f8f9fa;
         }
-        
-        .image-preview-container:hover {
-            border-color: #667eea;
-            background: #f0f0ff;
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            transition: transform 0.3s;
+            z-index: 100;
         }
-        
-        .image-preview-container img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-        
-        .image-preview-container .placeholder {
-            text-align: center;
-            color: #999;
-        }
-        
-        .image-preview-container .placeholder .icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-        
-        .checkbox-group {
+        .sidebar.collapsed { transform: translateX(-100%); }
+        .sidebar-header { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-header h2 { font-size: 1.2rem; font-weight: 600; }
+        .nav-item {
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.7);
         }
-        
-        .checkbox-group input {
-            width: 20px;
-            height: 20px;
+        .nav-item:hover { background: rgba(102,126,234,0.3); color: white; }
+        .nav-item.active { background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+        .nav-item .nav-icon { font-size: 1.2rem; width: 24px; text-align: center; }
+        .sidebar-stats { 
+            margin-top: auto; 
+            background: rgba(255,255,255,0.05); 
+            padding: 15px; 
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
         }
-        
-        .symptoms-input {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-        
-        .symptom-row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        
-        .symptom-row input {
+        .sidebar-stats h4 { color: rgba(255,255,255,0.5); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .stat-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .stat-row:last-child { border: none; }
+        .stat-row span:first-child { color: rgba(255,255,255,0.6); }
+        .stat-row span:last-child { color: #00d9ff; font-weight: bold; }
+        /* Main Content */
+        .main-content {
             flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 15px;
+            padding-top: 100px;
+            transition: margin 0.3s;
         }
-        
-        .symptom-row button {
-            padding: 8px 15px;
+        .sidebar.collapsed + .main-content { margin-left: 0; }
+        /* Top Bar */
+        .top-bar {
+            background: var(--card-bg);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            top: 10px;
+            left: calc(var(--sidebar-width) + 15px);
+            right: 15px;
+            z-index: 50;
         }
-        
-        .empty-state {
-            text-align: center;
-            padding: 60px;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-        }
-        
-        .empty-state .icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-        
-        .empty-state h2 {
-            color: #333;
-            margin-bottom: 10px;
-        }
-        
-        .empty-state p {
-            color: #666;
-            margin-bottom: 20px;
-        }
-        
-        .loading {
-            text-align: center;
-            padding: 40px;
+        .sidebar.collapsed ~ .main-content .top-bar { left: 15px; }
+        .menu-toggle {
+            background: var(--primary);
             color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
             font-size: 1.2rem;
         }
-        
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            padding: 15px 25px;
-            background: #333;
-            color: white;
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .filter-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filter-group select, .filter-group button {
+            padding: 10px 15px;
+            border: 2px solid var(--border);
             border-radius: 8px;
-            opacity: 0;
-            transition: opacity 0.3s;
-            z-index: 2000;
+            background: var(--card-bg);
+            color: var(--text);
+            cursor: pointer;
         }
-        
-        .toast.show {
-            opacity: 1;
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
         }
-        
-        .toast.success {
-            background: #00b894;
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
         }
-        
-        .toast.error {
-            background: #ff4757;
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+        .btn-icon { background: var(--card-bg); border: 2px solid var(--border); font-size: 1.2rem; padding: 10px 12px; }
+        /* Dashboard Stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .stat-card h3 { font-size: 1.5rem; color: var(--primary); }
+        .stat-card p { color: var(--text-secondary); font-size: 0.8rem; }
+        .stat-card .mini-chart {
+            height: 30px;
+            margin-top: 8px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+        }
+        .mini-chart .bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+            opacity: 0.7;
+        }
+        /* View Toggle */
+        .view-controls { display: flex; gap: 8px; margin-bottom: 10px; }
+        .view-btn { padding: 6px 12px; background: var(--card-bg); border: 2px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+        .view-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+        .illness-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .illness-card:hover { transform: translateY(-2px); }
+        .card-image {
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            position: relative;
+        }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; }
+        .chronic-badge-img {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--warning);
+            color: #333;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .card-body { padding: 10px 12px; }
+        .card-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+        .category-tag { background: var(--primary); color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.65rem; white-space: nowrap; }
+        .card-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 6px; }
+        .severity-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin: 6px 0; }
+        .severity-fill { height: 100%; border-radius: 3px; }
+        .symptoms-toggle { background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.75rem; padding: 3px 0; }
+        .symptoms-list { display: none; background: var(--bg); padding: 10px; border-radius: 8px; margin: 10px 0; font-size: 0.85rem; }
+        .symptoms-list.show { display: block; }
+        .card-actions { display: flex; gap: 6px; margin-top: 8px; }
+        .card-actions button { flex: 1; padding: 6px; border: none; border-radius: 5px; cursor: pointer; font-size: 0.75rem; }
+        .btn-edit { background: var(--primary); color: white; }
+        .btn-delete { background: var(--danger); color: white; }
+        /* Table View */
+        .table-container { display: none; background: var(--card-bg); border-radius: 12px; overflow: hidden; }
+        .table-container.show { display: block; }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        .data-table th { background: var(--primary); color: white; font-weight: 600; }
+        .data-table tr:hover { background: rgba(102,126,234,0.05); }
+        .table-actions button { padding: 5px 10px; margin-right: 5px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 200; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--card-bg); padding: 25px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 85vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-secondary); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 2px solid var(--border); border-radius: 8px; background: var(--card-bg); color: var(--text); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; }
+        .checkbox-group input { width: 20px; height: 20px; }
+        .image-upload { border: 2px dashed var(--border); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; }
+        .image-upload:hover { border-color: var(--primary); }
+        .image-upload img { max-width: 100%; max-height: 100px; }
+        .symptoms-section { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); }
+        .symptom-input { display: flex; gap: 10px; margin-bottom: 10px; }
+        .symptom-input input { flex: 1; }
+        .symptom-input button { padding: 8px 15px; }
+        /* Toast */
+        .toast { position: fixed; bottom: 20px; right: 20px; padding: 15px 25px; background: #333; color: white; border-radius: 8px; opacity: 0; transition: opacity 0.3s; z-index: 300; }
+        .toast.show { opacity: 1; }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+        /* Export Modal */
+        .export-options { display: flex; gap: 15px; margin-top: 20px; }
+        .export-btn { flex: 1; padding: 15px; border: 2px solid var(--border); border-radius: 10px; background: var(--card-bg); cursor: pointer; text-align: center; }
+        .export-btn:hover { border-color: var(--primary); }
+        .export-btn .icon { font-size: 2rem; margin-bottom: 10px; }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0 !important; }
+            .filter-group { width: 100%; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🏥 <span>Illness</span> Management</h1>
-            <div class="stats">
-                <div class="stat-box">
-                    <div class="number" id="totalCount">0</div>
-                    <div class="label">Total Illnesses</div>
-                </div>
-                <div class="stat-box">
-                    <div class="number" id="chronicCount">0</div>
-                    <div class="label">Chronic Cases</div>
-                </div>
-            </div>
-            <button class="btn btn-primary" onclick="openModal()">+ Add Illness</button>
-        </header>
-        
-        <div id="illnessGrid" class="illness-grid">
-            <div class="loading">Loading illnesses...</div>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span style="font-size:1.8rem">🏥</span>
+            <h2>Health Tracker</h2>
         </div>
-    </div>
-    
+        <nav>
+            <div class="nav-item active"><span class="nav-icon">📊</span> Dashboard</div>
+            <div class="nav-item" onclick="openModal()"><span class="nav-icon">➕</span> Add Illness</div>
+            <div class="nav-item" onclick="openExportModal()"><span class="nav-icon">📥</span> Export Data</div>
+            <div class="nav-item" onclick="toggleDarkMode()"><span class="nav-icon">🌙</span> Dark Mode</div>
+        </nav>
+        <div class="sidebar-stats">
+            <h4>Quick Stats</h4>
+            <div class="stat-row"><span>Total</span><span id="sideTotal">0</span></div>
+            <div class="stat-row"><span>Chronic</span><span id="sideChronic">0</span></div>
+            <div class="stat-row"><span>High Risk</span><span id="sideHighRisk">0</span></div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search illnesses..." oninput="filterIllnesses()">
+            </div>
+            <div class="filter-group">
+                <select id="categoryFilter" onchange="filterIllnesses()">
+                    <option value="">All Categories</option>
+                    <option value="Infectious Disease">Infectious</option>
+                    <option value="Chronic Condition">Chronic</option>
+                    <option value="Autoimmune">Autoimmune</option>
+                    <option value="Genetic Disorder">Genetic</option>
+                    <option value="Mental Health">Mental Health</option>
+                    <option value="Other">Other</option>
+                </select>
+                <select id="sortBy" onchange="sortIllnesses()">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="name">Name A-Z</option>
+                    <option value="severity">Severity ↓</option>
+                </select>
+                <button class="btn-icon" onclick="toggleChronicFilter()" id="chronicFilterBtn" title="Filter Chronic">⭐</button>
+            </div>
+            <button class="btn btn-primary" onclick="openModal()">+ Add New</button>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3 id="totalCount">0</h3>
+                <p>Total Illnesses</p>
+                <div class="mini-chart" id="totalChart"></div>
+            </div>
+            <div class="stat-card">
+                <h3 id="chronicCount">0</h3>
+                <p>Chronic Cases</p>
+                <div class="mini-chart" id="chronicChart"></div>
+            </div>
+            <div class="stat-card">
+                <h3 id="avgSeverity">0</h3>
+                <p>Avg Severity</p>
+                <div class="mini-chart" id="severityChart"></div>
+            </div>
+            <div class="stat-card">
+                <h3 id="highRiskCount">0</h3>
+                <p>High Risk (7+)</p>
+                <div class="mini-chart" id="riskChart"></div>
+            </div>
+        </div>
+
+        <!-- View Controls -->
+        <div class="view-controls">
+            <button class="view-btn active" id="cardViewBtn" onclick="setView('cards')">🃏 Cards</button>
+            <button class="view-btn" id="tableViewBtn" onclick="setView('table')">📋 Table</button>
+            <span style="margin-left:auto;color:var(--text-secondary)" id="resultCount">0 results</span>
+        </div>
+
+        <!-- Cards View -->
+        <div class="cards-grid" id="cardsGrid"></div>
+
+        <!-- Table View -->
+        <div class="table-container" id="tableView">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Severity</th>
+                        <th>Date</th>
+                        <th>Chronic</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
     <!-- Add/Edit Modal -->
     <div class="modal" id="illnessModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 id="modalTitle">Add New Illness</h2>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 id="modalTitle">Add Illness</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
             </div>
-            
             <form id="illnessForm" onsubmit="saveIllness(event)">
                 <input type="hidden" id="illnessId">
+                <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+                    <div id="imagePreview"><span style="font-size:2rem">📷</span><br>Click to upload</div>
+                </div>
+                <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="previewImage(event)">
+                <input type="hidden" id="image_uri">
                 
-                <!-- Image Upload Section -->
-                <div class="image-upload-section">
-                    <label>Illness Image</label>
-                    <div class="image-preview-container" onclick="document.getElementById('imageInput').click()">
-                        <div id="imagePreview" class="placeholder">
-                            <div class="icon">📷</div>
-                            <div>Click to upload image</div>
-                        </div>
+                <div class="form-row" style="margin-top:15px">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" id="name" required placeholder="Illness name">
                     </div>
-                    <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="previewImage(event)">
-                    <input type="hidden" id="image_uri">
+                    <div class="form-group">
+                        <label>Severity (1-10)</label>
+                        <input type="number" id="severity" min="1" max="10" value="5">
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label>Illness Name *</label>
-                    <input type="text" id="name" required placeholder="e.g., Common Cold">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="diagnosis_date">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="">Select</option>
+                            <option>Infectious Disease</option>
+                            <option>Chronic Condition</option>
+                            <option>Autoimmune</option>
+                            <option>Genetic Disorder</option>
+                            <option>Mental Health</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label>Severity (1-10)</label>
-                    <input type="number" id="severity" min="1" max="10" value="5">
-                </div>
-                
-                <div class="form-group">
-                    <label>Diagnosis Date</label>
-                    <input type="date" id="diagnosis_date">
-                </div>
-                
-                <div class="form-group">
-                    <label>Category</label>
-                    <select id="category">
-                        <option value="">Select Category</option>
-                        <option value="Infectious Disease">Infectious Disease</option>
-                        <option value="Chronic Condition">Chronic Condition</option>
-                        <option value="Autoimmune">Autoimmune</option>
-                        <option value="Genetic Disorder">Genetic Disorder</option>
-                        <option value="Mental Health">Mental Health</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                
                 <div class="form-group">
                     <div class="checkbox-group">
                         <input type="checkbox" id="is_chronic">
                         <label for="is_chronic">Chronic Condition</label>
                     </div>
                 </div>
-                
-                <div class="symptoms-input">
+                <div class="symptoms-section">
                     <label>Symptoms</label>
                     <div id="symptomsList">
-                        <div class="symptom-row">
+                        <div class="symptom-input">
                             <input type="text" placeholder="Symptom name" class="symptom-name">
-                            <input type="text" placeholder="Intensity" class="symptom-intensity" style="width: 100px;">
-                            <button type="button" class="btn btn-secondary" onclick="addSymptomRow()">+</button>
+                            <input type="text" placeholder="Intensity" class="symptom-intensity" style="width:100px">
+                            <button type="button" class="btn btn-primary" onclick="addSymptomRow()">+</button>
                         </div>
                     </div>
                 </div>
-                
-                <div style="margin-top: 20px; display: flex; gap: 10px;">
-                    <button type="submit" class="btn btn-primary" style="flex: 1;">Save Illness</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <div style="display:flex;gap:10px;margin-top:20px">
+                    <button type="submit" class="btn btn-primary" style="flex:1">Save</button>
+                    <button type="button" class="btn" style="background:var(--border)" onclick="closeModal()">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
-    
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Data</h2>
+                <button class="modal-close" onclick="closeExportModal()">×</button>
+            </div>
+            <p style="color:var(--text-secondary)">Export your illness records</p>
+            <div class="export-options">
+                <div class="export-btn" onclick="exportData('csv')">
+                    <div class="icon">📄</div>
+                    <strong>CSV</strong>
+                    <p style="font-size:0.8rem;color:var(--text-secondary)">Spreadsheet</p>
+                </div>
+                <div class="export-btn" onclick="exportData('json')">
+                    <div class="icon">📋</div>
+                    <strong>JSON</strong>
+                    <p style="font-size:0.8rem;color:var(--text-secondary)">Data format</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content" style="max-width:400px;text-align:center">
+            <div style="font-size:4rem;margin-bottom:15px">⚠️</div>
+            <h2 style="color:var(--danger);margin-bottom:10px">Delete Illness?</h2>
+            <p style="color:var(--text-secondary);margin-bottom:5px">You are about to delete:</p>
+            <p style="font-weight:bold;font-size:1.2rem;margin-bottom:20px" id="deleteItemName">-</p>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:25px">This action cannot be undone. All associated symptoms will also be removed.</p>
+            <div style="display:flex;gap:10px">
+                <button class="btn" style="flex:1;background:var(--border);color:var(--text)" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn" style="flex:1;background:var(--danger);color:white" onclick="confirmDelete()">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details View Modal -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content" style="max-width:500px">
+            <div class="modal-header">
+                <h2>📋 Illness Details</h2>
+                <button class="modal-close" onclick="closeDetailsModal()">×</button>
+            </div>
+            <div id="detailsContent">
+                <!-- Details will be loaded here -->
+            </div>
+            <div style="display:flex;gap:10px;margin-top:20px;padding-top:15px;border-top:1px solid var(--border)">
+                <button class="btn" style="flex:1;background:var(--primary);color:white" onclick="editFromDetails()">✏️ Edit</button>
+                <button class="btn" style="flex:1;background:var(--danger);color:white" onclick="deleteFromDetails()">🗑️ Delete</button>
+                <button class="btn" style="flex:1;background:var(--border);color:var(--text)" onclick="closeDetailsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
     <div class="toast" id="toast"></div>
 
     <script>
-        const API_BASE = '';  // Same origin
         let illnesses = [];
-        
-        // Load illnesses on page load
+        let filteredIllnesses = [];
+        let chronicFilterActive = false;
+        let currentView = 'cards';
+
         document.addEventListener('DOMContentLoaded', loadIllnesses);
-        
-        // Auto-refresh every 5 seconds
         setInterval(loadIllnesses, 5000);
-        
+
         async function loadIllnesses() {
             try {
-                const response = await fetch(`${API_BASE}/api/illnesses`);
-                illnesses = await response.json();
-                renderIllnesses();
+                const res = await fetch('/api/illnesses');
+                illnesses = await res.json();
+                filterIllnesses();
                 updateStats();
-            } catch (error) {
-                console.error('Error loading illnesses:', error);
-                document.getElementById('illnessGrid').innerHTML = `
-                    <div class="empty-state">
-                        <div class="icon">❌</div>
-                        <h2>Connection Error</h2>
-                        <p>Could not connect to the server. Make sure the backend is running.</p>
-                    </div>
-                `;
+            } catch (e) {
+                document.getElementById('cardsGrid').innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-secondary)">❌ Connection error</div>';
             }
         }
-        
-        function renderIllnesses() {
-            const grid = document.getElementById('illnessGrid');
+
+        function filterIllnesses() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
             
-            if (illnesses.length === 0) {
-                grid.innerHTML = `
-                    <div class="empty-state">
-                        <div class="icon">🏥</div>
-                        <h2>No Illnesses Yet</h2>
-                        <p>Click "Add Illness" to create your first record</p>
-                        <button class="btn btn-primary" onclick="openModal()">+ Add Illness</button>
-                    </div>
-                `;
+            filteredIllnesses = illnesses.filter(i => {
+                const matchSearch = i.name.toLowerCase().includes(search);
+                const matchCategory = !category || i.category === category;
+                const matchChronic = !chronicFilterActive || i.is_chronic;
+                return matchSearch && matchCategory && matchChronic;
+            });
+            sortIllnesses();
+        }
+
+        function sortIllnesses() {
+            const sortBy = document.getElementById('sortBy').value;
+            filteredIllnesses.sort((a, b) => {
+                if (sortBy === 'name') return a.name.localeCompare(b.name);
+                if (sortBy === 'severity') return b.severity - a.severity;
+                if (sortBy === 'oldest') return a.id - b.id;
+                return b.id - a.id;
+            });
+            render();
+        }
+
+        function toggleChronicFilter() {
+            chronicFilterActive = !chronicFilterActive;
+            document.getElementById('chronicFilterBtn').style.background = chronicFilterActive ? 'var(--warning)' : '';
+            filterIllnesses();
+        }
+
+        function render() {
+            document.getElementById('resultCount').textContent = filteredIllnesses.length + ' results';
+            renderCards();
+            renderTable();
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            if (filteredIllnesses.length === 0) {
+                grid.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-secondary)">🏥 No illnesses found</div>';
                 return;
             }
-            
-            grid.innerHTML = illnesses.map(illness => {
-                // Only show image if it's a valid web URL (base64 or http)
-                const hasValidImage = illness.image_uri && 
-                    (illness.image_uri.startsWith('data:') || illness.image_uri.startsWith('http'));
-                
+            grid.innerHTML = filteredIllnesses.map(i => {
+                const hasImg = i.image_uri && (i.image_uri.startsWith('data:') || i.image_uri.startsWith('http'));
+                const sevColor = i.severity <= 3 ? 'var(--success)' : i.severity <= 6 ? 'var(--warning)' : 'var(--danger)';
                 return `
-                <div class="illness-card">
-                    ${hasValidImage ? 
-                        `<img src="${illness.image_uri}" class="illness-image" alt="${illness.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                         <div class="illness-image-placeholder" style="display:none;">🏥</div>` : 
-                        `<div class="illness-image-placeholder">🏥</div>`
-                    }
-                    <div class="illness-content">
-                        <div class="illness-header">
-                            <div>
-                                <span class="illness-name">${illness.name}</span>
-                                ${illness.is_chronic ? '<span class="chronic-badge">Chronic</span>' : ''}
-                            </div>
-                            ${illness.category ? `<span class="illness-category">${illness.category}</span>` : ''}
+                <div class="illness-card" onclick="viewDetails(${i.id})" style="cursor:pointer">
+                    <div class="card-image">
+                        ${hasImg ? `<img src="${i.image_uri}" onerror="this.style.display='none'">` : '🏥'}
+                        ${i.is_chronic ? '<span class="chronic-badge-img">⭐ Chronic</span>' : ''}
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">
+                            <span>${i.name}</span>
+                            ${i.category ? `<span class="category-tag">${i.category}</span>` : ''}
                         </div>
-                        
-                        <div class="illness-details">
-                            <div class="detail-item">
-                                <span class="icon">⚠️</span>
-                                <span>Severity: ${illness.severity}/10</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="icon">📅</span>
-                                <span>${illness.diagnosis_date || 'No date'}</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="icon">🩺</span>
-                                <span>${illness.symptom_count || 0} symptoms</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="icon">🆔</span>
-                                <span>ID: ${illness.id}</span>
-                            </div>
+                        <div class="card-meta">
+                            <span>⚠️ ${i.severity}/10</span>
+                            <span>📅 ${i.diagnosis_date || 'N/A'}</span>
+                            <span>🩺 ${i.symptom_count || 0} symptoms</span>
+                            <span>🆔 ${i.id}</span>
                         </div>
-                        
                         <div class="severity-bar">
-                            <div class="severity-fill" style="width: ${illness.severity * 10}%; background: ${getSeverityColor(illness.severity)};"></div>
+                            <div class="severity-fill" style="width:${i.severity*10}%;background:${sevColor}"></div>
                         </div>
-                        
+                        <button class="symptoms-toggle" onclick="toggleSymptoms(${i.id})">▶ View Symptoms</button>
+                        <div class="symptoms-list" id="symptoms-${i.id}">Loading...</div>
                         <div class="card-actions">
-                            <button class="btn-edit" onclick="editIllness(${illness.id})">✏️ Edit</button>
-                            <button class="btn-delete" onclick="deleteIllness(${illness.id})">🗑️ Delete</button>
+                            <button class="btn-edit" onclick="event.stopPropagation(); editIllness(${i.id})">✏️ Edit</button>
+                            <button class="btn-delete" onclick="event.stopPropagation(); deleteIllness(${i.id})">🗑️ Del</button>
                         </div>
                     </div>
-                </div>
-            `;
+                </div>`;
             }).join('');
         }
-        
-        function getSeverityColor(severity) {
-            if (severity <= 3) return '#00b894';
-            if (severity <= 6) return '#fdcb6e';
-            return '#ff4757';
+
+        function renderTable() {
+            document.getElementById('tableBody').innerHTML = filteredIllnesses.map(i => `
+                <tr>
+                    <td>${i.id}</td>
+                    <td><strong>${i.name}</strong></td>
+                    <td>${i.category || '-'}</td>
+                    <td><span style="color:${i.severity>=7?'var(--danger)':'inherit'}">${i.severity}/10</span></td>
+                    <td>${i.diagnosis_date || '-'}</td>
+                    <td>${i.is_chronic ? '⭐' : '-'}</td>
+                    <td class="table-actions">
+                        <button class="btn-edit" onclick="editIllness(${i.id})">✏️</button>
+                        <button class="btn-delete" onclick="deleteIllness(${i.id})">🗑️</button>
+                    </td>
+                </tr>`).join('');
         }
-        
-        function updateStats() {
-            document.getElementById('totalCount').textContent = illnesses.length;
-            document.getElementById('chronicCount').textContent = illnesses.filter(i => i.is_chronic).length;
-        }
-        
-        // Image preview function
-        function previewImage(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const base64Data = e.target.result;
-                    document.getElementById('imagePreview').innerHTML = `<img src="${base64Data}" alt="Preview">`;
-                    document.getElementById('image_uri').value = base64Data;
-                };
-                reader.readAsDataURL(file);
+
+        async function toggleSymptoms(id) {
+            const el = document.getElementById('symptoms-' + id);
+            if (el.classList.contains('show')) {
+                el.classList.remove('show');
+                return;
             }
+            try {
+                const res = await fetch('/api/illnesses/' + id);
+                const data = await res.json();
+                el.innerHTML = data.symptoms && data.symptoms.length ? 
+                    data.symptoms.map(s => `<div>• ${s.symptom_name} ${s.intensity ? '('+s.intensity+')' : ''}</div>`).join('') :
+                    '<div>No symptoms recorded</div>';
+            } catch(e) { el.innerHTML = 'Error loading'; }
+            el.classList.add('show');
         }
-        
-        function resetImagePreview() {
-            document.getElementById('imagePreview').innerHTML = `
-                <div class="placeholder">
-                    <div class="icon">📷</div>
-                    <div>Click to upload image</div>
-                </div>
-            `;
-            document.getElementById('image_uri').value = '';
-            document.getElementById('imageInput').value = '';
+
+        function updateStats() {
+            const total = illnesses.length;
+            const chronic = illnesses.filter(i => i.is_chronic).length;
+            const highRisk = illnesses.filter(i => i.severity >= 7).length;
+            const avgSev = total ? (illnesses.reduce((a,i) => a + i.severity, 0) / total).toFixed(1) : 0;
+            
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('chronicCount').textContent = chronic;
+            document.getElementById('avgSeverity').textContent = avgSev;
+            document.getElementById('highRiskCount').textContent = highRisk;
+            document.getElementById('sideTotal').textContent = total;
+            document.getElementById('sideChronic').textContent = chronic;
+            document.getElementById('sideHighRisk').textContent = highRisk;
+            
+            renderMiniCharts();
         }
-        
+
+        function renderMiniCharts() {
+            const charts = ['totalChart','chronicChart','severityChart','riskChart'];
+            charts.forEach(id => {
+                const el = document.getElementById(id);
+                el.innerHTML = Array(7).fill(0).map(() => 
+                    `<div class="bar" style="height:${20+Math.random()*80}%"></div>`
+                ).join('');
+            });
+        }
+
+        function setView(view) {
+            currentView = view;
+            document.getElementById('cardViewBtn').classList.toggle('active', view==='cards');
+            document.getElementById('tableViewBtn').classList.toggle('active', view==='table');
+            document.getElementById('cardsGrid').style.display = view==='cards' ? 'grid' : 'none';
+            document.getElementById('tableView').classList.toggle('show', view==='table');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
         function openModal(illness = null) {
             document.getElementById('illnessModal').classList.add('active');
-            document.getElementById('modalTitle').textContent = illness ? 'Edit Illness' : 'Add New Illness';
-            
+            document.getElementById('modalTitle').textContent = illness ? 'Edit Illness' : 'Add Illness';
             if (illness) {
                 document.getElementById('illnessId').value = illness.id;
                 document.getElementById('name').value = illness.name;
@@ -683,13 +694,9 @@
                 document.getElementById('diagnosis_date').value = illness.diagnosis_date || '';
                 document.getElementById('category').value = illness.category || '';
                 document.getElementById('is_chronic').checked = illness.is_chronic;
-                
-                // Set image
                 if (illness.image_uri) {
-                    document.getElementById('imagePreview').innerHTML = `<img src="${illness.image_uri}" alt="Preview">`;
+                    document.getElementById('imagePreview').innerHTML = `<img src="${illness.image_uri}">`;
                     document.getElementById('image_uri').value = illness.image_uri;
-                } else {
-                    resetImagePreview();
                 }
             } else {
                 document.getElementById('illnessForm').reset();
@@ -697,25 +704,40 @@
                 resetImagePreview();
             }
         }
-        
+
         function closeModal() {
             document.getElementById('illnessModal').classList.remove('active');
             resetImagePreview();
         }
-        
-        async function editIllness(id) {
-            try {
-                const response = await fetch(`${API_BASE}/api/illnesses/${id}`);
-                const illness = await response.json();
-                openModal(illness);
-            } catch (error) {
-                showToast('Error loading illness details', 'error');
+
+        function previewImage(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    document.getElementById('imagePreview').innerHTML = `<img src="${ev.target.result}">`;
+                    document.getElementById('image_uri').value = ev.target.result;
+                };
+                reader.readAsDataURL(file);
             }
         }
-        
-        async function saveIllness(event) {
-            event.preventDefault();
-            
+
+        function resetImagePreview() {
+            document.getElementById('imagePreview').innerHTML = '<span style="font-size:2rem">📷</span><br>Click to upload';
+            document.getElementById('image_uri').value = '';
+            document.getElementById('imageInput').value = '';
+        }
+
+        async function editIllness(id) {
+            try {
+                const res = await fetch('/api/illnesses/' + id);
+                const illness = await res.json();
+                openModal(illness);
+            } catch(e) { showToast('Error loading', 'error'); }
+        }
+
+        async function saveIllness(e) {
+            e.preventDefault();
             const id = document.getElementById('illnessId').value;
             const data = {
                 name: document.getElementById('name').value,
@@ -726,81 +748,176 @@
                 is_chronic: document.getElementById('is_chronic').checked,
                 symptoms: getSymptomsList()
             };
-            
             try {
-                const url = id ? `${API_BASE}/api/illnesses/${id}` : `${API_BASE}/api/illnesses`;
-                const method = id ? 'PUT' : 'POST';
-                
-                const response = await fetch(url, {
-                    method: method,
-                    headers: { 'Content-Type': 'application/json' },
+                const res = await fetch(id ? '/api/illnesses/'+id : '/api/illnesses', {
+                    method: id ? 'PUT' : 'POST',
+                    headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify(data)
                 });
-                
-                const result = await response.json();
-                
+                const result = await res.json();
                 if (result.success || result.id) {
-                    showToast(id ? 'Illness updated!' : 'Illness created!', 'success');
+                    showToast(id ? 'Updated!' : 'Created!', 'success');
                     closeModal();
                     loadIllnesses();
-                } else {
-                    showToast(result.error || 'Error saving illness', 'error');
-                }
-            } catch (error) {
-                showToast('Network error', 'error');
-            }
+                } else { showToast(result.error || 'Error', 'error'); }
+            } catch(e) { showToast('Network error', 'error'); }
         }
-        
+
+        let deleteTargetId = null;
+        let deleteTargetName = '';
+
         async function deleteIllness(id) {
-            if (!confirm('Are you sure you want to delete this illness?')) return;
-            
+            const illness = illnesses.find(i => i.id === id);
+            deleteTargetId = id;
+            deleteTargetName = illness ? illness.name : 'Unknown';
+            document.getElementById('deleteItemName').textContent = deleteTargetName;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            deleteTargetId = null;
+        }
+
+        let currentDetailsId = null;
+
+        async function viewDetails(id) {
+            currentDetailsId = id;
             try {
-                const response = await fetch(`${API_BASE}/api/illnesses/${id}`, {
-                    method: 'DELETE'
-                });
+                const res = await fetch('/api/illnesses/' + id);
+                const illness = await res.json();
+                const hasImg = illness.image_uri && (illness.image_uri.startsWith('data:') || illness.image_uri.startsWith('http'));
+                const sevColor = illness.severity <= 3 ? '#00b894' : illness.severity <= 6 ? '#fdcb6e' : '#ff4757';
                 
-                const result = await response.json();
-                
-                if (result.success) {
-                    showToast('Illness deleted!', 'success');
-                    loadIllnesses();
-                } else {
-                    showToast(result.error || 'Error deleting illness', 'error');
+                let symptomsHtml = '<p style="color:var(--text-secondary)">No symptoms recorded</p>';
+                if (illness.symptoms && illness.symptoms.length > 0) {
+                    symptomsHtml = illness.symptoms.map(s => 
+                        `<div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg);border-radius:6px;margin-bottom:5px">
+                            <span>🩺 ${s.symptom_name}</span>
+                            <span style="color:var(--text-secondary)">${s.intensity || '-'}</span>
+                        </div>`
+                    ).join('');
                 }
-            } catch (error) {
-                showToast('Network error', 'error');
+                
+                document.getElementById('detailsContent').innerHTML = `
+                    ${hasImg ? `<img src="${illness.image_uri}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:15px">` : 
+                        `<div style="width:100%;height:100px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:15px">🏥</div>`}
+                    
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:15px">
+                        <h3 style="font-size:1.4rem;flex:1">${illness.name}</h3>
+                        ${illness.is_chronic ? '<span style="background:var(--warning);color:#333;padding:4px 10px;border-radius:15px;font-size:0.75rem;font-weight:bold">⭐ Chronic</span>' : ''}
+                    </div>
+                    
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px">
+                        <div style="background:var(--bg);padding:12px;border-radius:8px">
+                            <div style="color:var(--text-secondary);font-size:0.75rem;margin-bottom:4px">Severity</div>
+                            <div style="font-weight:bold;color:${sevColor}">${illness.severity}/10</div>
+                        </div>
+                        <div style="background:var(--bg);padding:12px;border-radius:8px">
+                            <div style="color:var(--text-secondary);font-size:0.75rem;margin-bottom:4px">Category</div>
+                            <div style="font-weight:bold">${illness.category || 'None'}</div>
+                        </div>
+                        <div style="background:var(--bg);padding:12px;border-radius:8px">
+                            <div style="color:var(--text-secondary);font-size:0.75rem;margin-bottom:4px">Diagnosis Date</div>
+                            <div style="font-weight:bold">${illness.diagnosis_date || 'Not set'}</div>
+                        </div>
+                        <div style="background:var(--bg);padding:12px;border-radius:8px">
+                            <div style="color:var(--text-secondary);font-size:0.75rem;margin-bottom:4px">ID</div>
+                            <div style="font-weight:bold">#${illness.id}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top:15px">
+                        <h4 style="margin-bottom:10px">Symptoms (${illness.symptoms ? illness.symptoms.length : 0})</h4>
+                        ${symptomsHtml}
+                    </div>
+                `;
+                document.getElementById('detailsModal').classList.add('active');
+            } catch(e) {
+                showToast('Error loading details', 'error');
             }
         }
-        
-        function addSymptomRow() {
-            const container = document.getElementById('symptomsList');
-            const row = document.createElement('div');
-            row.className = 'symptom-row';
-            row.innerHTML = `
-                <input type="text" placeholder="Symptom name" class="symptom-name">
-                <input type="text" placeholder="Intensity" class="symptom-intensity" style="width: 100px;">
-                <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">-</button>
-            `;
-            container.appendChild(row);
+
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').classList.remove('active');
+            currentDetailsId = null;
         }
-        
+
+        function editFromDetails() {
+            if (currentDetailsId) {
+                closeDetailsModal();
+                editIllness(currentDetailsId);
+            }
+        }
+
+        function deleteFromDetails() {
+            if (currentDetailsId) {
+                closeDetailsModal();
+                deleteIllness(currentDetailsId);
+            }
+        }
+
+        async function confirmDelete() {
+            if (!deleteTargetId) return;
+            try {
+                const res = await fetch('/api/illnesses/' + deleteTargetId, { method: 'DELETE' });
+                const result = await res.json();
+                if (result.success) {
+                    showToast('Deleted successfully!', 'success');
+                    loadIllnesses();
+                } else { showToast(result.error || 'Error', 'error'); }
+            } catch(e) { showToast('Network error', 'error'); }
+            closeDeleteModal();
+        }
+
+        function addSymptomRow() {
+            const div = document.createElement('div');
+            div.className = 'symptom-input';
+            div.innerHTML = `
+                <input type="text" placeholder="Symptom" class="symptom-name">
+                <input type="text" placeholder="Intensity" class="symptom-intensity" style="width:100px">
+                <button type="button" style="background:var(--danger);color:white;border:none;padding:8px 15px;border-radius:8px;cursor:pointer" onclick="this.parentElement.remove()">-</button>`;
+            document.getElementById('symptomsList').appendChild(div);
+        }
+
         function getSymptomsList() {
             const symptoms = [];
-            document.querySelectorAll('.symptom-row').forEach(row => {
+            document.querySelectorAll('.symptom-input').forEach(row => {
                 const name = row.querySelector('.symptom-name').value.trim();
                 const intensity = row.querySelector('.symptom-intensity').value.trim();
-                if (name) {
-                    symptoms.push({ symptom_name: name, intensity: intensity });
-                }
+                if (name) symptoms.push({ symptom_name: name, intensity });
             });
             return symptoms;
         }
-        
-        function showToast(message, type = '') {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.className = 'toast show ' + type;
-            setTimeout(() => toast.className = 'toast', 3000);
+
+        function openExportModal() { document.getElementById('exportModal').classList.add('active'); }
+        function closeExportModal() { document.getElementById('exportModal').classList.remove('active'); }
+
+        function exportData(format) {
+            if (format === 'json') {
+                const blob = new Blob([JSON.stringify(illnesses, null, 2)], {type: 'application/json'});
+                downloadBlob(blob, 'illnesses.json');
+            } else {
+                const headers = ['id','name','severity','diagnosis_date','category','is_chronic'];
+                const csv = [headers.join(','), ...illnesses.map(i => headers.map(h => `"${i[h] || ''}"`).join(','))].join('\n');
+                downloadBlob(new Blob([csv], {type: 'text/csv'}), 'illnesses.csv');
+            }
+            closeExportModal();
+            showToast('Exported!', 'success');
+        }
+
+        function downloadBlob(blob, filename) {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            a.click();
+        }
+
+        function showToast(msg, type = '') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast show ' + type;
+            setTimeout(() => t.className = 'toast', 3000);
         }
     </script>
 </body>
